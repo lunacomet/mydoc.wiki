@@ -24,4 +24,18 @@ OK
 2) "runoob"
 ```
 
+# Redis 实践要点
+
+1. 键的命名要有规范
+分隔符，比如 ":", "/"
+
+```
+global:stationery 整数。用于存储计数器
+stationery:{int} hash，为每种信纸类型存储高度、宽度和颜色
+stationery:{int}:sheets 整数，为每件包裹中信纸张数
+stationery:{int}:iventary 整数，存储仓库中可用于销售的整数
+stationery:{int}:sales 有序集合，其中每个元素以销售的UNIX时间戳作为分值，以收到的价格作为值
+
+```
+
 
